@@ -38,25 +38,16 @@ with GitHub Pages (Settings → Pages → Source: GitHub Actions). The custom do
 Pages settings and in `public/CNAME`; DNS is at Hover (four `A` records to GitHub, `www` CNAME to
 `heikopanjas.github.io`).
 
-The build reads the latest slopctl release from the GitHub API and shows it in the hero. A
-rebuild is triggered by a `slopctl-release` repository dispatch, by a daily schedule as a
-fallback, or manually. To send the dispatch, add this job to the slopctl release workflow
-(`SITE_DISPATCH_TOKEN` is a fine-grained PAT with Contents: read/write on this repo):
+The build reads the latest slopctl release from the GitHub API and shows it in the hero. It
+also copies that release's `slopctl-starter.tar.gz` to `/starter/slopctl-starter.tar.gz`, which
+slopctl downloads as its default template catalog. When the release has no valid archive, the
+site deploys without it (with a warning) and slopctl falls back to the starter on GitHub.
 
-```yaml
-on:
-  release:
-    types: [published]
-jobs:
-  notify-site:
-    runs-on: ubuntu-latest
-    steps:
-      - run: >
-          gh api repos/heikopanjas/slopctl-site/dispatches
-          -f event_type=slopctl-release
-        env:
-          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
-```
+A rebuild is triggered by a `slopctl-release` repository dispatch, by a daily schedule as a
+fallback, or manually. The `release` job in slopctl's `release.yml` sends the dispatch with
+`gh api repos/heikopanjas/slopctl-site/dispatches -f event_type=slopctl-release`, using the
+`SITE_DISPATCH_TOKEN` secret of the slopctl repo: a fine-grained PAT for this repo with
+Contents: read and write (needed for repository dispatches).
 
 ## License
 
