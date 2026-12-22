@@ -22,10 +22,13 @@ To browse the available template catalog, use `slopctl templates --list`.
   version, available agents (from `templates.yml`), available languages (from
   `templates.yml`)
 - **Project Status:** `AGENTS.md` existence and customization status, which agents are
-  currently installed (detected via workspace marker directories), installed languages
-  (from file-tracker metadata), installed skills (grouped by name)
-- **Managed Files:** list of all slopctl-managed files in the current directory (with
-  `--verbose`)
+  installed (agents that own a file-tracker entry), plus agents whose marker directory
+  exists but that slopctl never installed ("Detected, not installed", with an
+  `init --agent` hint), installed languages (from file-tracker metadata), installed skills
+  (grouped by name)
+- **Managed Files:** every tracked file that exists in the workspace (with `--verbose`)
+
+`status` works from any subdirectory of a project and says so when no workspace is found.
 
 ## Example output
 
@@ -42,8 +45,9 @@ Project Status:
   ✓ AGENTS.md: exists (customized)
   ✓ Installed agents: claude, cursor
   ✓ Installed languages: rust
-  ✓ Installed skills: 5
+  ✓ Installed skills: 6
     • git-workflow
+    • github-workflow
     • recent-updates
     • rust-build-commands
     • rust-coding-conventions
