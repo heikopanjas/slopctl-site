@@ -5,7 +5,7 @@ import Kicker from '../components/Kicker.astro';
 import Waveform from '../components/Waveform.astro';
 import Term from '../components/Term.astro';
 import { latestRelease } from '../data/release';
-import { AGENT_CAPS, REPO, TEMPLATES_REPO, accents, tldr, standards, steps, agents, coverageCols, languages, templatesCode, faq } from '../data/site';
+import { AGENT_CAPS, REPO, STARTER, accents, tldr, standards, steps, agents, coverageCols, languages, templatesCode, faq } from '../data/site';
 
 const release = await latestRelease();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
@@ -39,7 +39,7 @@ const ac = (i: number) => `var(--${accents[i % accents.length]})`;
     <div class="meter"><b>{agents.length}</b><span>agents supported</span></div>
     <div class="meter"><b>{languages.length}</b><span>languages shipped</span></div>
     <div class="meter"><b>{commands.length}</b><span>CLI commands</span></div>
-    <div class="meter"><b>4</b><span>merge providers</span></div>
+    <div class="meter"><b>0</b><span>API keys needed</span></div>
     <div class="meter"><b>0</b><span>auto-commits</span></div>
   </div>
   <div class="hero-foot"><span>● ON AIR</span><span>AGENTS.MD STANDARD</span><span>SCROLL ↓</span></div>
@@ -118,7 +118,7 @@ const ac = (i: number) => `var(--${accents[i % accents.length]})`;
 <section class="section" id="templates">
   <div class="section-head"><Kicker num="04" text="Templates & skills" />
     <h2>Your catalog, <em>your</em> rules.</h2>
-    <p class="section-intro">Everything slopctl installs is described in <code>templates.yml</code>. Point <code>--from</code> at your own repo or a local folder and add agents, languages or <a href="https://agentskills.io">Agent Skills</a> without touching the CLI. Skill sources can be local directories or full GitHub URLs, cached with one tarball download per repository. The default catalog lives in <a href={TEMPLATES_REPO}>slopctl-templates</a>.</p>
+    <p class="section-intro">Everything slopctl installs is described in <code>templates.yml</code>. Point <code>--from</code> at your own repo, a private git repository or a local folder and add agents, languages or <a href="https://agentskills.io">Agent Skills</a> without touching the CLI. Or keep the default catalog and stack your own template layers on top. Skill sources can be local directories or full GitHub URLs, cached with one tarball download per repository. The default <a href={STARTER}>starter catalog</a> ships with every slopctl release.</p>
   </div>
   <Term code={templatesCode} />
 </section>
